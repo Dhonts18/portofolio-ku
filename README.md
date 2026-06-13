@@ -1,7 +1,5 @@
 # 🌐 Portfolio Website — Doni Tri Surahman
 
-![Portfolio Preview](./src/assets/avatar.png)
-
 > Personal portfolio website yang dibangun dengan React + Tailwind CSS + Vite.
 > Menampilkan profil, skill, project, dan form kontak.
 
