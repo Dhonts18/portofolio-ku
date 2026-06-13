@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f0f9ff;
+  color: #1e293b;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  width: 208px;
+  background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 0;
+  z-index: 50;
+  transition: transform 0.3s ease;
+}
+
+.main-content {
+  margin-left: 208px;
+}
+
+/* ── Nav link ── */
+.nav-link {
+  display: block;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  transition: color 0.2s, background 0.2s;
+  cursor: pointer;
+  width: 100%;
+  background: none;
+  border: none;
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+}
+.nav-link:hover { color: white; background: rgba(255,255,255,0.08); }
+.nav-link.active { color: white; font-weight: 700; background: rgba(255,255,255,0.12); }
+.nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 4px; height: 28px;
+  background: white;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 15px;
+  color: white;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  box-shadow: 0 4px 15px rgba(14,165,233,0.35);
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+}
+.btn-primary:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(14,165,233,0.45); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 28px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #0ea5e9;
+  background: transparent;
+  border: 2px solid #0ea5e9;
+  transition: all 0.3s;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+}
+.btn-outline:hover { background: #e0f2fe; }
+
+/* ── Card ── */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid rgba(14,165,233,0.1);
+  transition: all 0.3s;
+}
+.card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.1); transform: translateY(-4px); }
+
+/* ── Section ── */
+.section-page {
+  min-height: 100vh;
+  padding: 60px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ── Hamburger (hidden on desktop) ── */
+.hamburger-btn { display: none !important; }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+
+/* Tablet (max 1024px) */
+@media (max-width: 1024px) {
+  .section-page { padding: 48px 32px; }
+}
+
+/* Mobile & small tablet (max 768px) */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0 !important; }
+  .hamburger-btn { display: flex !important; flex-direction: column; }
+  .section-page { padding: 80px 20px 40px; min-height: 100vh; }
+  .hero-grid { flex-direction: column !important; }
+  .hero-avatar { width: 220px !important; height: 250px !important; }
+  .about-grid { grid-template-columns: 1fr !important; }
+  .skills-grid { grid-template-columns: 1fr !important; }
+  .projects-grid { grid-template-columns: 1fr !important; }
+  .contact-info-grid { grid-template-columns: 1fr !important; }
+  .stats-row { gap: 24px !important; }
+  .hero-text h1 { font-size: 32px !important; }
+}
+
+/* Small mobile (max 480px) */
+@media (max-width: 480px) {
+  .section-page { padding: 72px 16px 32px; }
+  .hero-text h1 { font-size: 26px !important; }
+  .section-heading { font-size: 28px !important; }
+}
